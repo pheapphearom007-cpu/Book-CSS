@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book CSS — Complete Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,700&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0c0d12; --bg2:#111319; --bg3:#181b24; --card:#13151e;
+  --border:#1e2130; --border2:#272b3f;
+  --text:#e6e8f0; --muted:#6e7492; --faint:#3a3f58;
+  --accent:#e8734a; --accent2:#f0a060;
+  --blue:#5b9cf6; --green:#4ade80; --purple:#a78bfa;
+  --pink:#f472b6; --cyan:#22d3ee; --yellow:#fbbf24;
+  --teal:#2dd4bf; --red:#f87171; --orange:#fb923c;
+  --sw:280px;
+  --mono:'DM Mono',monospace;
+  --sans:'Outfit',sans-serif;
+  --serif:'Fraunces',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);display:flex;min-height:100vh;font-size:15px;line-height:1.7}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px}
+
+/* PROGRESS */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--yellow));z-index:999;transition:width .1s}
+
+/* SIDEBAR */
+#sidebar{width:var(--sw);background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sb-logo{padding:20px 16px 14px;border-bottom:1px solid var(--border)}
+.sb-logo h1{font-family:var(--serif);font-size:1.25rem;font-weight:700;color:var(--accent)}
+.sb-logo span{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+.sb-search{padding:12px 12px 8px}
+.sb-search input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:7px 12px;color:var(--text);font-family:var(--sans);font-size:.82rem;outline:none;transition:border .2s}
+.sb-search input:focus{border-color:var(--accent)}
+.sb-search input::placeholder{color:var(--muted)}
+.sb-chapters{padding:0 0 24px}
+.sb-ch{padding:6px 14px 2px}
+.sb-ch-title{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:8px 4px 4px;font-family:var(--mono)}
+.sb-link{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;color:var(--muted);font-size:.82rem;text-decoration:none;cursor:pointer;transition:all .15s;border:none;background:none;width:100%;text-align:left}
+.sb-link:hover,.sb-link.active{color:var(--text);background:var(--bg3)}
+.sb-link.active{color:var(--accent)}
+.sb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* MAIN */
+#main{margin-left:var(--sw);flex:1;max-width:100%;overflow-x:hidden}
+.hero{padding:60px 60px 40px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%);position:relative;overflow:hidden}
+.hero::before{content:'CSS';position:absolute;right:-20px;top:-30px;font-family:var(--serif);font-size:200px;font-weight:700;color:var(--border);pointer-events:none;line-height:1}
+.hero h1{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1.1;margin-bottom:10px;position:relative}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:520px;font-size:1rem;position:relative}
+.hero-stats{display:flex;gap:28px;margin-top:22px;position:relative}
+.hs{text-align:left}
+.hs-n{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1}
+.hs-l{font-size:.75rem;color:var(--muted);font-family:var(--mono)}
+
+/* CHAPTER SECTIONS */
+.chapter{padding:50px 60px;border-bottom:1px solid var(--border)}
+.chapter:last-child{border-bottom:none}
+.ch-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:32px}
+.ch-num{font-family:var(--mono);font-size:.72rem;color:var(--muted);background:var(--bg3);border:1px solid var(--border2);padding:3px 8px;border-radius:4px;margin-top:4px;flex-shrink:0}
+.ch-title{font-family:var(--serif);font-size:1.9rem;font-weight:700;line-height:1.1}
+.ch-desc{color:var(--muted);font-size:.9rem;margin-top:6px;line-height:1.6}
+
+/* PROPERTY CARDS */
+.prop-grid{display:grid;gap:16px}
+.prop-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.prop-card:hover{border-color:var(--border2)}
+.prop-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;gap:12px;user-select:none}
+.prop-head:hover .prop-name{color:var(--accent2)}
+.prop-name{font-family:var(--mono);font-size:.92rem;font-weight:500;color:var(--cyan);transition:color .2s}
+.prop-brief{font-size:.78rem;color:var(--muted);flex:1}
+.prop-toggle{font-size:.7rem;color:var(--faint);font-family:var(--mono);flex-shrink:0;transition:transform .2s}
+.prop-card.open .prop-toggle{transform:rotate(180deg)}
+.prop-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border)}
+.prop-card.open .prop-body{display:block}
+.prop-desc{font-size:.87rem;color:var(--muted);margin:12px 0 16px;line-height:1.65}
+
+/* VALUES TABLE */
+.vals-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-bottom:16px}
+.vals-table th{text-align:left;padding:6px 10px;color:var(--muted);font-weight:500;font-family:var(--mono);font-size:.72rem;border-bottom:1px solid var(--border);letter-spacing:.05em;text-transform:uppercase}
+.vals-table td{padding:5px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.vals-table tr:last-child td{border-bottom:none}
+.vals-table td:first-child{font-family:var(--mono);color:var(--accent2);font-size:.8rem;white-space:nowrap}
+.vals-table td:last-child{color:var(--muted)}
+
+/* SNIPPET BLOCKS */
+.snippets{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.snippet{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.snip-head{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.snip-label{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.lang-css{color:var(--blue)}
+.lang-html{color:var(--orange)}
+.lang-js{color:var(--yellow)}
+.lang-scss{color:var(--pink)}
+.snip-copy{background:none;border:none;cursor:pointer;font-family:var(--mono);font-size:.68rem;color:var(--muted);padding:2px 6px;border-radius:4px;transition:all .15s}
+.snip-copy:hover{color:var(--text);background:var(--border2)}
+.snip-copy.copied{color:var(--green)}
+pre{padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:.8rem;line-height:1.6}
+code{font-family:var(--mono)}
+
+/* SYNTAX COLORS */
+.kw{color:var(--purple)} .prop{color:var(--blue)} .val{color:var(--green)}
+.str{color:var(--yellow)} .cmt{color:var(--faint);font-style:italic}
+.sel{color:var(--accent)} .fn{color:var(--cyan)} .num{color:var(--orange)}
+.at{color:var(--pink)} .unit{color:var(--teal)} .tag{color:var(--red)}
+.attr{color:var(--blue)} .aval{color:var(--yellow)} .var{color:var(--teal)}
+
+/* LIVE PREVIEW */
+.live-preview{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:18px;margin-top:10px}
+.live-label{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:10px;letter-spacing:.08em;text-transform:uppercase}
+
+/* TAG BADGES */
+.tag-badge{display:inline-block;font-family:var(--mono);font-size:.65rem;padding:2px 7px;border-radius:4px;margin-left:8px;font-weight:500}
+.tag-new{background:#1a2f1a;color:var(--green)}
+.tag-exp{background:#2a1f1a;color:var(--orange)}
+
+/* SECTION DIVIDER */
+.sec-divider{font-family:var(--mono);font-size:.7rem;color:var(--faint);padding:10px 0 6px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--border);margin-bottom:12px}
+
+@media(max-width:900px){
+  :root{--sw:0px}
+  #sidebar{display:none}
+  #main{margin-left:0}
+  .hero,.chapter{padding:30px 20px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="sidebar">
+  <div class="sb-logo">
+    <h1>Book <span style="color:var(--blue)">CSS</span></h1>
+    <span>Complete Reference Guide</span>
+  </div>
+  <div class="sb-search">
+    <input type="text" id="search" placeholder="Search properties..." autocomplete="off">
+  </div>
+  <div class="sb-chapters" id="sb-chapters">
+    <!-- generated by JS -->
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero">
+    <h1>Book <span>CSS</span></h1>
+    <p>The complete CSS property reference — every property explained with individual code snippets in CSS, HTML, and JavaScript.</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">16</div><div class="hs-l">Chapters</div></div>
+      <div class="hs"><div class="hs-n">180+</div><div class="hs-l">Properties</div></div>
+      <div class="hs"><div class="hs-n">400+</div><div class="hs-l">Code Snippets</div></div>
+    </div>
+  </section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 01 · BOX MODEL
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch01" data-ch="01" data-title="Box Model" data-color="#5b9cf6">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 01</span>
+    <div>
+      <div class="ch-title">Box Model</div>
+      <div class="ch-desc">Width, height, margin, padding, border — the foundation of CSS layout.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <!-- width -->
+    <div class="prop-card" id="p-width">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">width</span>
+        <span class="prop-brief">Sets the horizontal size of an element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Defines how wide an element is. Accepts fixed lengths, percentages, or keyword values. By default, <code>width</code> applies to the content box only (unless <code>box-sizing: border-box</code> is used).</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody>
+          <tr><td>auto</td><td>Default — browser calculates the width</td></tr>
+          <tr><td>px / rem / em</td><td>Fixed size in absolute or relative units</td></tr>
+          <tr><td>%</td><td>Percentage of the containing block's width</td></tr>
+          <tr><td>vw</td><td>1% of the viewport width</td></tr>
+          <tr><td>max-content</td><td>Shrinks to fit content at its natural size</td></tr>
+          <tr><td>min-content</td><td>Shrinks to the minimum content width</td></tr>
+          <tr><td>fit-content</td><td>Clamps between min-content and max-content</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fixed width</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.box</span> { <span class="prop">width</span>: <span class="num">300</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Percentage width</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.container</span> { <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>; }
+<span class="sel">.half</span>      { <span class="prop">width</span>: <span class="num">50</span><span class="unit">%</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Viewport width</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.hero</span> { <span class="prop">width</span>: <span class="num">100</span><span class="unit">vw</span>; } <span class="cmt">/* full viewport */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Content keywords</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tag</span>   { <span class="prop">width</span>: <span class="fn">max-content</span>; }  <span class="cmt">/* hugs text */</span>
+<span class="sel">.fluid</span> { <span class="prop">width</span>: <span class="fn">fit-content</span>; }  <span class="cmt">/* clamps */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Set width dynamically</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="kw">const</span> el = document.<span class="fn">querySelector</span>(<span class="str">'.box'</span>);
+el.style.<span class="prop">width</span> = <span class="str">'400px'</span>;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- height -->
+    <div class="prop-card" id="p-height">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">height</span>
+        <span class="prop-brief">Sets the vertical size of an element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Defines how tall an element is. Unlike <code>width</code>, percentage heights require the parent to have a defined height. Use <code>min-height</code> when you want at least a certain height but allow growth.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fixed height</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> { <span class="prop">height</span>: <span class="num">200</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Full viewport height</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.page</span> { <span class="prop">height</span>: <span class="num">100</span><span class="unit">vh</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Auto height (default)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.text-box</span> { <span class="prop">height</span>: <span class="val">auto</span>; } <span class="cmt">/* grows with content */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- min-width / max-width -->
+    <div class="prop-card" id="p-minmax-width">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">min-width / max-width</span>
+        <span class="prop-brief">Clamp the width between limits</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc"><code>min-width</code> prevents an element from becoming narrower than the specified value. <code>max-width</code> prevents it from growing wider. Together they create responsive, bounded layouts.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Responsive container</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.container</span> {
+  <span class="prop">width</span>: <span class="num">90</span><span class="unit">%</span>;
+  <span class="prop">max-width</span>: <span class="num">1200</span><span class="unit">px</span>;
+  <span class="prop">min-width</span>: <span class="num">320</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fluid images</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">img</span> {
+  <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>;
+  <span class="prop">max-width</span>: <span class="num">100</span><span class="unit">%</span>; <span class="cmt">/* never overflow */</span>
+  <span class="prop">height</span>: <span class="val">auto</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- margin -->
+    <div class="prop-card" id="p-margin">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">margin</span>
+        <span class="prop-brief">Space outside the border</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Creates transparent space around an element outside its border. Margins can collapse between adjacent block elements. Setting <code>margin: auto</code> on a block element centers it horizontally.</p>
+        <table class="vals-table"><thead><tr><th>Shorthand</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>margin: 20px</td><td>All 4 sides = 20px</td></tr>
+          <tr><td>margin: 10px 20px</td><td>top/bottom = 10px, left/right = 20px</td></tr>
+          <tr><td>margin: 10px 20px 30px</td><td>top, left/right, bottom</td></tr>
+          <tr><td>margin: 10px 20px 30px 40px</td><td>top, right, bottom, left (clockwise)</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — All sides equal</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.box</span> { <span class="prop">margin</span>: <span class="num">20</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Top/bottom and left/right</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.box</span> { <span class="prop">margin</span>: <span class="num">10</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Center a block element</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.centered</span> {
+  <span class="prop">width</span>: <span class="num">600</span><span class="unit">px</span>;
+  <span class="prop">margin</span>: <span class="num">0</span> <span class="val">auto</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Logical properties (modern)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.item</span> {
+  <span class="prop">margin-block</span>: <span class="num">16</span><span class="unit">px</span>;  <span class="cmt">/* top + bottom */</span>
+  <span class="prop">margin-inline</span>: <span class="val">auto</span>; <span class="cmt">/* left + right */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- padding -->
+    <div class="prop-card" id="p-padding">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">padding</span>
+        <span class="prop-brief">Space inside the border around content</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Creates space between the content and the border of an element. Unlike margin, padding is part of the clickable/visible area and is affected by <code>background-color</code>. Percentage values are relative to the element's <strong>width</strong>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Uniform padding</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> { <span class="prop">padding</span>: <span class="num">24</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Button padding pattern</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span> { <span class="prop">padding</span>: <span class="num">10</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span>; } <span class="cmt">/* vertical horizontal */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Individual sides</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.input</span> {
+  <span class="prop">padding-top</span>:    <span class="num">8</span><span class="unit">px</span>;
+  <span class="prop">padding-right</span>:  <span class="num">12</span><span class="unit">px</span>;
+  <span class="prop">padding-bottom</span>: <span class="num">8</span><span class="unit">px</span>;
+  <span class="prop">padding-left</span>:   <span class="num">12</span><span class="unit">px</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- box-sizing -->
+    <div class="prop-card" id="p-box-sizing">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">box-sizing</span>
+        <span class="prop-brief">How width/height calculations include padding/border</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls what is included in the element's total width and height. <code>content-box</code> (default): width/height is just the content. <code>border-box</code>: width/height includes padding + border — this is almost always what you want.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Global reset (best practice)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">*</span>,
+<span class="sel">*::before</span>,
+<span class="sel">*::after</span> {
+  <span class="prop">box-sizing</span>: <span class="val">border-box</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Difference illustrated</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* content-box: actual width = 200+20+20 = 240px */</span>
+<span class="sel">.a</span> { <span class="prop">box-sizing</span>: <span class="val">content-box</span>; <span class="prop">width</span>: <span class="num">200</span><span class="unit">px</span>; <span class="prop">padding</span>: <span class="num">20</span><span class="unit">px</span>; }
+
+<span class="cmt">/* border-box: actual width stays at 200px */</span>
+<span class="sel">.b</span> { <span class="prop">box-sizing</span>: <span class="val">border-box</span>;  <span class="prop">width</span>: <span class="num">200</span><span class="unit">px</span>; <span class="prop">padding</span>: <span class="num">20</span><span class="unit">px</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- border -->
+    <div class="prop-card" id="p-border">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">border</span>
+        <span class="prop-brief">Line drawn around the element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Shorthand for <code>border-width</code>, <code>border-style</code>, and <code>border-color</code>. The style value is required — without it no border renders. Each side can be set independently.</p>
+        <table class="vals-table"><thead><tr><th>Style</th><th>Appearance</th></tr></thead><tbody>
+          <tr><td>solid</td><td>Continuous solid line</td></tr>
+          <tr><td>dashed</td><td>Series of short dashes</td></tr>
+          <tr><td>dotted</td><td>Series of dots</td></tr>
+          <tr><td>double</td><td>Two parallel lines</td></tr>
+          <tr><td>none</td><td>No border (default)</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Basic border</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.box</span> { <span class="prop">border</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#333</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Border per side</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.input</span> {
+  <span class="prop">border</span>: <span class="val">none</span>;
+  <span class="prop">border-bottom</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#ccc</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Dashed outline-style</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.drop-zone</span> { <span class="prop">border</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">dashed</span> <span class="str">#888</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Toggle border on click</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () => {
+  el.style.<span class="prop">border</span> = el.style.border
+    ? <span class="str">''</span>
+    : <span class="str">'2px solid red'</span>;
+});</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- border-radius -->
+    <div class="prop-card" id="p-border-radius">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">border-radius</span>
+        <span class="prop-brief">Rounds element corners</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Rounds one or more corners of an element. Accepts one to four values (clockwise from top-left). Use <code>50%</code> on a square element to make a circle. Use <code>9999px</code> for pill shapes.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Rounded card</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> { <span class="prop">border-radius</span>: <span class="num">12</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Circle</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.avatar</span> {
+  <span class="prop">width</span>: <span class="num">60</span><span class="unit">px</span>;
+  <span class="prop">height</span>: <span class="num">60</span><span class="unit">px</span>;
+  <span class="prop">border-radius</span>: <span class="num">50</span><span class="unit">%</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Pill / capsule button</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.pill-btn</span> { <span class="prop">border-radius</span>: <span class="num">9999</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Individual corners</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> {
+  <span class="prop">border-top-left-radius</span>:     <span class="num">16</span><span class="unit">px</span>;
+  <span class="prop">border-top-right-radius</span>:    <span class="num">16</span><span class="unit">px</span>;
+  <span class="prop">border-bottom-right-radius</span>: <span class="num">4</span><span class="unit">px</span>;
+  <span class="prop">border-bottom-left-radius</span>:  <span class="num">4</span><span class="unit">px</span>;
+}</pre>
+          </div>
+        </div>
+        <div class="live-preview">
+          <div class="live-label">Live Preview</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+            <div style="width:60px;height:60px;background:var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;text-align:center">4px</div>
+            <div style="width:60px;height:60px;background:var(--purple);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;text-align:center">12px</div>
+            <div style="width:60px;height:60px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff;text-align:center">50%</div>
+            <div style="height:36px;width:100px;background:var(--accent);border-radius:9999px;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:#fff">pill</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- outline -->
+    <div class="prop-card" id="p-outline">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">outline</span>
+        <span class="prop-brief">Ring drawn outside the border (no space impact)</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Similar to <code>border</code> but drawn outside the border-box and does NOT affect layout. Mainly used for focus indicators. Never remove outline without providing an alternative for accessibility.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Custom focus ring</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">:focus-visible</span> {
+  <span class="prop">outline</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#5b9cf6</span>;
+  <span class="prop">outline-offset</span>: <span class="num">3</span><span class="unit">px</span>; <span class="cmt">/* gap from element */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Remove (with replacement)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span><span class="sel">:focus</span> {
+  <span class="prop">outline</span>: <span class="val">none</span>;
+  <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> <span class="num">3</span><span class="unit">px</span> <span class="str">rgba(91,156,246,.5)</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- overflow -->
+    <div class="prop-card" id="p-overflow">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">overflow</span>
+        <span class="prop-brief">What happens when content exceeds the box</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls what happens when content overflows its container. You can control x and y axes separately with <code>overflow-x</code> and <code>overflow-y</code>.</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Behavior</th></tr></thead><tbody>
+          <tr><td>visible</td><td>Content spills out (default)</td></tr>
+          <tr><td>hidden</td><td>Clips — overflow is invisible</td></tr>
+          <tr><td>scroll</td><td>Always shows scrollbar</td></tr>
+          <tr><td>auto</td><td>Scrollbar only when needed</td></tr>
+          <tr><td>clip</td><td>Clips like hidden but no scroll context</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Scrollable box</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.scroll-box</span> {
+  <span class="prop">height</span>: <span class="num">200</span><span class="unit">px</span>;
+  <span class="prop">overflow</span>: <span class="val">auto</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Clip image overflow</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.thumbnail</span> {
+  <span class="prop">width</span>: <span class="num">200</span><span class="unit">px</span>;
+  <span class="prop">height</span>: <span class="num">150</span><span class="unit">px</span>;
+  <span class="prop">overflow</span>: <span class="val">hidden</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Horizontal scroll only</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.table-wrap</span> {
+  <span class="prop">overflow-x</span>: <span class="val">auto</span>;
+  <span class="prop">overflow-y</span>: <span class="val">hidden</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /prop-grid -->
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 02 · DISPLAY & POSITION
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch02" data-ch="02" data-title="Display &amp; Position" data-color="#a78bfa">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 02</span>
+    <div>
+      <div class="ch-title">Display &amp; Position</div>
+      <div class="ch-desc">Control element type and how they are placed in the page flow.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <!-- display -->
+    <div class="prop-card" id="p-display">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">display</span>
+        <span class="prop-brief">The most fundamental layout property</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Determines how an element participates in the layout. Switching to <code>flex</code> or <code>grid</code> enables powerful child alignment. <code>none</code> completely removes the element from flow.</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Description</th></tr></thead><tbody>
+          <tr><td>block</td><td>Full-width block, stacks vertically</td></tr>
+          <tr><td>inline</td><td>Flows with text, no width/height</td></tr>
+          <tr><td>inline-block</td><td>Inline flow but accepts width/height</td></tr>
+          <tr><td>flex</td><td>Enables flexbox on children</td></tr>
+          <tr><td>grid</td><td>Enables CSS Grid on children</td></tr>
+          <tr><td>none</td><td>Removed from layout entirely</td></tr>
+          <tr><td>contents</td><td>Element itself disappears, children remain</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Block</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">div</span> { <span class="prop">display</span>: <span class="val">block</span>; } <span class="cmt">/* default for divs */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Inline-block buttons</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span> { <span class="prop">display</span>: <span class="val">inline-block</span>; <span class="prop">padding</span>: <span class="num">8</span><span class="unit">px</span> <span class="num">16</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Flex container</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.row</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">gap</span>: <span class="num">16</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Hide element</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.hidden</span> { <span class="prop">display</span>: <span class="val">none</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Toggle visibility</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.style.<span class="prop">display</span> = el.style.display === <span class="str">'none'</span>
+  ? <span class="str">'block'</span>
+  : <span class="str">'none'</span>;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- position -->
+    <div class="prop-card" id="p-position">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">position</span>
+        <span class="prop-brief">How an element is placed in the document</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Determines the positioning scheme for an element. Non-static values allow using <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code>, and <code>z-index</code> to precisely control placement.</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Behavior</th></tr></thead><tbody>
+          <tr><td>static</td><td>Default — normal flow, ignores top/left etc.</td></tr>
+          <tr><td>relative</td><td>Offset from its own natural position</td></tr>
+          <tr><td>absolute</td><td>Removed from flow, relative to nearest positioned ancestor</td></tr>
+          <tr><td>fixed</td><td>Fixed to viewport — stays when scrolling</td></tr>
+          <tr><td>sticky</td><td>Relative until scroll threshold, then fixed</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Relative offset</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.nudge</span> {
+  <span class="prop">position</span>: <span class="val">relative</span>;
+  <span class="prop">top</span>: <span class="num">-4</span><span class="unit">px</span>; <span class="cmt">/* move up slightly */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Absolute badge over card</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span>  { <span class="prop">position</span>: <span class="val">relative</span>; }
+<span class="sel">.badge</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">top</span>: <span class="num">8</span><span class="unit">px</span>; <span class="prop">right</span>: <span class="num">8</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fixed navbar</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.navbar</span> {
+  <span class="prop">position</span>: <span class="val">fixed</span>;
+  <span class="prop">top</span>: <span class="num">0</span>; <span class="prop">left</span>: <span class="num">0</span>; <span class="prop">right</span>: <span class="num">0</span>;
+  <span class="prop">z-index</span>: <span class="num">100</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Sticky table header</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">thead th</span> {
+  <span class="prop">position</span>: <span class="val">sticky</span>;
+  <span class="prop">top</span>: <span class="num">0</span>;
+  <span class="prop">background</span>: <span class="str">#fff</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- z-index -->
+    <div class="prop-card" id="p-z-index">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">z-index</span>
+        <span class="prop-brief">Stack order on the Z-axis</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls which overlapping element appears on top. Only works on positioned elements (not <code>static</code>). Higher numbers appear in front. Creates a stacking context.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Layer system</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.background</span> { <span class="prop">z-index</span>: <span class="num">0</span>; }
+<span class="sel">.content</span>    { <span class="prop">z-index</span>: <span class="num">10</span>; }
+<span class="sel">.modal</span>      { <span class="prop">z-index</span>: <span class="num">100</span>; }
+<span class="sel">.toast</span>      { <span class="prop">z-index</span>: <span class="num">999</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Using CSS variables for z-index scale</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">:root</span> {
+  <span class="var">--z-base</span>:    <span class="num">0</span>;
+  <span class="var">--z-overlay</span>: <span class="num">10</span>;
+  <span class="var">--z-modal</span>:   <span class="num">100</span>;
+  <span class="var">--z-tooltip</span>: <span class="num">200</span>;
+}
+
+<span class="sel">.modal</span> { <span class="prop">z-index</span>: <span class="fn">var</span>(<span class="var">--z-modal</span>); }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- inset -->
+    <div class="prop-card" id="p-inset">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">inset</span>
+        <span class="prop-brief">Shorthand for top, right, bottom, left</span>
+        <span class="prop-toggle">▼</span>
+        <span class="tag-badge tag-new">modern</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">A modern shorthand that sets <code>top</code>, <code>right</code>, <code>bottom</code>, and <code>left</code> at once. Works just like the margin shorthand pattern — 1 to 4 values.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Full overlay</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.overlay</span> {
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">inset</span>: <span class="num">0</span>; <span class="cmt">/* top:0 right:0 bottom:0 left:0 */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Inset shorthand values</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.drop</span> { <span class="prop">inset</span>: <span class="num">10</span><span class="unit">px</span> <span class="num">20</span><span class="unit">px</span>; }
+<span class="cmt">/* = top:10px right:20px bottom:10px left:20px */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- visibility -->
+    <div class="prop-card" id="p-visibility">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">visibility</span>
+        <span class="prop-brief">Show or hide element while keeping its space</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Unlike <code>display: none</code>, <code>visibility: hidden</code> hides the element but preserves the space it occupies in the layout. Useful for transitions where you want the element to fade out without collapsing.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Hide but keep space</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.ghost</span> { <span class="prop">visibility</span>: <span class="val">hidden</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Visibility vs display</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* hidden: invisible, space preserved */</span>
+<span class="sel">.a</span> { <span class="prop">visibility</span>: <span class="val">hidden</span>; }
+
+<span class="cmt">/* none: invisible, NO space */</span>
+<span class="sel">.b</span> { <span class="prop">display</span>: <span class="val">none</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fade transition with visibility</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tooltip</span> {
+  <span class="prop">opacity</span>: <span class="num">0</span>;
+  <span class="prop">visibility</span>: <span class="val">hidden</span>;
+  <span class="prop">transition</span>: <span class="val">opacity</span> <span class="num">.2</span><span class="unit">s</span>, <span class="val">visibility</span> <span class="num">.2</span><span class="unit">s</span>;
+}
+<span class="sel">.parent:hover .tooltip</span> {
+  <span class="prop">opacity</span>: <span class="num">1</span>;
+  <span class="prop">visibility</span>: <span class="val">visible</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 03 · FLEXBOX
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch03" data-ch="03" data-title="Flexbox" data-color="#4ade80">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 03</span>
+    <div>
+      <div class="ch-title">Flexbox</div>
+      <div class="ch-desc">One-dimensional layout — arrange items in rows or columns with powerful alignment control.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <!-- flex-direction -->
+    <div class="prop-card" id="p-flex-direction">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">flex-direction</span>
+        <span class="prop-brief">Direction of the main axis</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets which direction flex items are placed — horizontally (row) or vertically (column). Reversing flips the visual order without changing the DOM.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Row (default)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.nav</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-direction</span>: <span class="val">row</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Column stack</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.sidebar</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">flex-direction</span>: <span class="val">column</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Reverse row</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.reversed</span> { <span class="prop">flex-direction</span>: <span class="val">row-reverse</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- justify-content -->
+    <div class="prop-card" id="p-justify-content">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">justify-content</span>
+        <span class="prop-brief">Align items along the main axis</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Distributes space along the main axis (horizontal for row, vertical for column). Controls how items cluster together or spread out.</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Effect</th></tr></thead><tbody>
+          <tr><td>flex-start</td><td>Pack items to the start</td></tr>
+          <tr><td>flex-end</td><td>Pack items to the end</td></tr>
+          <tr><td>center</td><td>Center items</td></tr>
+          <tr><td>space-between</td><td>First/last at edges, equal gaps between</td></tr>
+          <tr><td>space-around</td><td>Equal space around each item</td></tr>
+          <tr><td>space-evenly</td><td>Equal space between all items and edges</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Center horizontally</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.row</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">justify-content</span>: <span class="val">center</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Space between nav items</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.navbar</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">justify-content</span>: <span class="val">space-between</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Even spacing</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tabs</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">justify-content</span>: <span class="val">space-evenly</span>; }</pre>
+          </div>
+        </div>
+        <div class="live-preview">
+          <div class="live-label">Live Preview — justify-content values</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:flex-start;gap:4px;background:var(--bg);padding:6px;border-radius:4px">
+              <div style="width:30px;height:20px;background:var(--blue);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--blue);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--blue);border-radius:3px"></div>
+              <span style="font-size:.65rem;color:var(--muted);margin-left:6px;align-self:center">flex-start</span>
+            </div>
+            <div style="display:flex;justify-content:center;gap:4px;background:var(--bg);padding:6px;border-radius:4px">
+              <div style="width:30px;height:20px;background:var(--purple);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--purple);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--purple);border-radius:3px"></div>
+              <span style="font-size:.65rem;color:var(--muted);margin-left:6px;align-self:center">center</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;background:var(--bg);padding:6px;border-radius:4px">
+              <div style="width:30px;height:20px;background:var(--teal);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--teal);border-radius:3px"></div>
+              <div style="width:30px;height:20px;background:var(--teal);border-radius:3px"></div>
+              <span style="font-size:.65rem;color:var(--muted);align-self:center">space-between</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- align-items -->
+    <div class="prop-card" id="p-align-items">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">align-items</span>
+        <span class="prop-brief">Align items along the cross axis</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls alignment perpendicular to the main axis. For a row flex container, this controls vertical alignment. <code>stretch</code> (default) makes all items the same height.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Vertically center items</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.row</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">align-items</span>: <span class="val">center</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Perfect center (both axes)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.center</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">justify-content</span>: <span class="val">center</span>;
+  <span class="prop">align-items</span>: <span class="val">center</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Align to baseline</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.text-row</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">align-items</span>: <span class="val">baseline</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- flex-wrap -->
+    <div class="prop-card" id="p-flex-wrap">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">flex-wrap</span>
+        <span class="prop-brief">Allow items to wrap onto multiple lines</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">By default flex items all stay on one line and shrink to fit. Setting <code>wrap</code> allows them to flow onto new lines when they run out of space — great for tag lists or card grids.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Wrapping tag cloud</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tags</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;
+  <span class="prop">gap</span>: <span class="num">8</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — No wrap (force single line)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.nav</span> { <span class="prop">flex-wrap</span>: <span class="val">nowrap</span>; } <span class="cmt">/* default */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- gap -->
+    <div class="prop-card" id="p-gap">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">gap</span>
+        <span class="prop-brief">Space between flex/grid items</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets gutter space between items in flex and grid containers. Replaces the old margin-based spacing hacks. Two values set row-gap then column-gap separately.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Uniform gap</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.grid</span> { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">gap</span>: <span class="num">16</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Row gap vs column gap</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.cards</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">flex-wrap</span>: <span class="val">wrap</span>;
+  <span class="prop">gap</span>: <span class="num">24</span><span class="unit">px</span> <span class="num">16</span><span class="unit">px</span>; <span class="cmt">/* row-gap col-gap */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Named longhand properties</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.layout</span> {
+  <span class="prop">row-gap</span>:    <span class="num">20</span><span class="unit">px</span>;
+  <span class="prop">column-gap</span>: <span class="num">12</span><span class="unit">px</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- flex shorthand -->
+    <div class="prop-card" id="p-flex">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">flex</span>
+        <span class="prop-brief">Shorthand for grow, shrink, basis</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applied on <strong>flex children</strong> to control how much they grow (<code>flex-grow</code>), shrink (<code>flex-shrink</code>), and their base size (<code>flex-basis</code>). <code>flex: 1</code> is the most common shortcut.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Equal-width columns</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.col</span> { <span class="prop">flex</span>: <span class="num">1</span>; } <span class="cmt">/* grows equally */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Sidebar + content layout</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.sidebar</span> { <span class="prop">flex</span>: <span class="num">0</span> <span class="num">0</span> <span class="num">250</span><span class="unit">px</span>; } <span class="cmt">/* fixed 250px */</span>
+<span class="sel">.content</span> { <span class="prop">flex</span>: <span class="num">1</span>; }           <span class="cmt">/* takes rest */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Longhand equivalents</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.item</span> {
+  <span class="prop">flex-grow</span>:   <span class="num">1</span>;   <span class="cmt">/* grow to fill space */</span>
+  <span class="prop">flex-shrink</span>: <span class="num">1</span>;   <span class="cmt">/* can shrink */</span>
+  <span class="prop">flex-basis</span>:  <span class="val">auto</span>; <span class="cmt">/* natural size */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- align-self -->
+    <div class="prop-card" id="p-align-self">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">align-self</span>
+        <span class="prop-brief">Override alignment for a single flex item</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applied on a flex <strong>child</strong> to override the parent's <code>align-items</code> for just that one item. Accepts the same values as <code>align-items</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — One item at the bottom</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.row</span>          { <span class="prop">display</span>: <span class="val">flex</span>; <span class="prop">align-items</span>: <span class="val">center</span>; }
+<span class="sel">.row .footnote</span> { <span class="prop">align-self</span>: <span class="val">flex-end</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Stretch one item</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card-img</span> { <span class="prop">align-self</span>: <span class="val">stretch</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- order -->
+    <div class="prop-card" id="p-order">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">order</span>
+        <span class="prop-brief">Visual order of a flex/grid item</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Changes the visual position of a flex or grid item without modifying the HTML. Default is <code>0</code>. Items are rendered from lowest to highest order value. Use with caution — it decouples visual from DOM order, which can harm accessibility.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Move one item to front</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.featured</span> { <span class="prop">order</span>: <span class="num">-1</span>; } <span class="cmt">/* appears first */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Responsive reorder</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.sidebar</span> { <span class="prop">order</span>: <span class="num">2</span>; }
+<span class="at">@media</span> (<span class="prop">max-width</span>: <span class="num">600</span><span class="unit">px</span>) {
+  <span class="sel">.sidebar</span> { <span class="prop">order</span>: <span class="num">1</span>; } <span class="cmt">/* move up on mobile */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 04 · CSS GRID
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch04" data-ch="04" data-title="CSS Grid" data-color="#f472b6">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 04</span>
+    <div>
+      <div class="ch-title">CSS Grid</div>
+      <div class="ch-desc">Two-dimensional layout — define rows AND columns for complex page structures.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-grid-template-columns">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">grid-template-columns</span>
+        <span class="prop-brief">Define the column track sizes</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets how many columns a grid has and how wide each one is. Uses the <code>fr</code> (fraction) unit to distribute remaining space proportionally. Combine with <code>repeat()</code> and <code>minmax()</code> for responsive layouts.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Three equal columns</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">1</span><span class="unit">fr</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — repeat() shorthand</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.grid</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">3</span>, <span class="num">1</span><span class="unit">fr</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Auto-fit responsive (no media query!)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.cards</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="val">auto-fit</span>, <span class="fn">minmax</span>(<span class="num">280</span><span class="unit">px</span>, <span class="num">1</span><span class="unit">fr</span>));
+  <span class="prop">gap</span>: <span class="num">20</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Sidebar layout</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.layout</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">250</span><span class="unit">px</span> <span class="num">1</span><span class="unit">fr</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-grid-template-rows">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">grid-template-rows</span>
+        <span class="prop-brief">Define the row track sizes</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets explicit row heights. Most grids let rows auto-size, but defining them is useful for page-level layouts with fixed header/footer.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Page layout with fixed header/footer</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.page</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-rows</span>: <span class="num">60</span><span class="unit">px</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">80</span><span class="unit">px</span>;
+  <span class="prop">min-height</span>: <span class="num">100</span><span class="unit">vh</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Equal rows</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.board</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-rows</span>: <span class="fn">repeat</span>(<span class="num">4</span>, <span class="num">1</span><span class="unit">fr</span>);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-grid-template-areas">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">grid-template-areas</span>
+        <span class="prop-brief">Name grid regions visually</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Draw your layout with ASCII art! Assign names to areas, then place elements by name using <code>grid-area</code>. A period <code>.</code> represents an empty cell.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Full page template</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.page</span> {
+  <span class="prop">display</span>: <span class="val">grid</span>;
+  <span class="prop">grid-template-areas</span>:
+    <span class="str">"header header"</span>
+    <span class="str">"sidebar main"</span>
+    <span class="str">"footer footer"</span>;
+  <span class="prop">grid-template-columns</span>: <span class="num">250</span><span class="unit">px</span> <span class="num">1</span><span class="unit">fr</span>;
+  <span class="prop">grid-template-rows</span>: <span class="num">60</span><span class="unit">px</span> <span class="num">1</span><span class="unit">fr</span> <span class="num">60</span><span class="unit">px</span>;
+}
+<span class="sel">header</span>  { <span class="prop">grid-area</span>: <span class="val">header</span>; }
+<span class="sel">aside</span>   { <span class="prop">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="sel">main</span>    { <span class="prop">grid-area</span>: <span class="val">main</span>; }
+<span class="sel">footer</span>  { <span class="prop">grid-area</span>: <span class="val">footer</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-grid-column">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">grid-column / grid-row</span>
+        <span class="prop-brief">Span items across multiple tracks</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls where an item starts/ends in the grid. Use <code>span N</code> to make an item span N tracks. Line numbers start at 1 from the left/top edge.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Span 2 columns</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.wide-card</span> { <span class="prop">grid-column</span>: <span class="val">span</span> <span class="num">2</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Full width item</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.banner</span> { <span class="prop">grid-column</span>: <span class="num">1</span> / <span class="num">-1</span>; } <span class="cmt">/* start to end */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Place at specific lines</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.feature</span> {
+  <span class="prop">grid-column</span>: <span class="num">2</span> / <span class="num">4</span>; <span class="cmt">/* col lines 2–4 */</span>
+  <span class="prop">grid-row</span>:    <span class="num">1</span> / <span class="num">3</span>; <span class="cmt">/* row lines 1–3 */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 05 · TYPOGRAPHY
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch05" data-ch="05" data-title="Typography" data-color="#fbbf24">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 05</span>
+    <div>
+      <div class="ch-title">Typography</div>
+      <div class="ch-desc">Font families, sizes, weights, spacing, and text formatting properties.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-font-family">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">font-family</span>
+        <span class="prop-brief">The typeface for text</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets which font to use. Always list fallback fonts and end with a generic family (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>). Use <code>@font-face</code> to load custom fonts, or Google Fonts via <code>&lt;link&gt;</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Font stack with fallbacks</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">body</span> {
+  <span class="prop">font-family</span>: <span class="str">'Inter'</span>, <span class="str">'Helvetica Neue'</span>, <span class="val">sans-serif</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — @font-face custom font</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@font-face</span> {
+  <span class="prop">font-family</span>: <span class="str">'MyFont'</span>;
+  <span class="prop">src</span>: <span class="fn">url</span>(<span class="str">'myfont.woff2'</span>) <span class="fn">format</span>(<span class="str">'woff2'</span>);
+  <span class="prop">font-weight</span>: <span class="num">400</span>;
+  <span class="prop">font-display</span>: <span class="val">swap</span>; <span class="cmt">/* avoids FOIT */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-html">HTML — Google Fonts link</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="aval">"preconnect"</span> <span class="attr">href</span>=<span class="aval">"https://fonts.googleapis.com"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;link</span> <span class="attr">href</span>=<span class="aval">"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"</span>
+      <span class="attr">rel</span>=<span class="aval">"stylesheet"</span><span class="tag">&gt;</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Monospace for code</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">code</span>, <span class="sel">pre</span> { <span class="prop">font-family</span>: <span class="str">'Fira Code'</span>, <span class="val">monospace</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-font-size">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">font-size</span>
+        <span class="prop-brief">Text size</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets how big text appears. <code>rem</code> (relative to root) is preferred over <code>px</code> as it respects user browser font-size settings. <code>em</code> is relative to the parent element's font size. <code>clamp()</code> creates fully fluid type.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Base size in rem</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">body</span>  { <span class="prop">font-size</span>: <span class="num">1</span><span class="unit">rem</span>; }    <span class="cmt">/* 16px */</span>
+<span class="sel">small</span> { <span class="prop">font-size</span>: <span class="num">0.875</span><span class="unit">rem</span>; } <span class="cmt">/* 14px */</span>
+<span class="sel">h1</span>    { <span class="prop">font-size</span>: <span class="num">2.5</span><span class="unit">rem</span>; }  <span class="cmt">/* 40px */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fluid type with clamp()</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span> {
+  <span class="prop">font-size</span>: <span class="fn">clamp</span>(<span class="num">1.8</span><span class="unit">rem</span>, <span class="num">5</span><span class="unit">vw</span>, <span class="num">3.5</span><span class="unit">rem</span>);
+  <span class="cmt">/* min, preferred, max */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Type scale using CSS variables</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">:root</span> {
+  <span class="var">--text-xs</span>:  <span class="num">0.75</span><span class="unit">rem</span>;
+  <span class="var">--text-sm</span>:  <span class="num">0.875</span><span class="unit">rem</span>;
+  <span class="var">--text-base</span>: <span class="num">1</span><span class="unit">rem</span>;
+  <span class="var">--text-lg</span>:  <span class="num">1.125</span><span class="unit">rem</span>;
+  <span class="var">--text-xl</span>:  <span class="num">1.25</span><span class="unit">rem</span>;
+  <span class="var">--text-2xl</span>: <span class="num">1.5</span><span class="unit">rem</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-font-weight">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">font-weight</span>
+        <span class="prop-brief">Thickness / boldness of text</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Numeric values from 100 (thin) to 900 (black). Keywords <code>bold</code> = 700, <code>normal</code> = 400. Variable fonts allow any value between 100 and 900.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Named weights</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.thin</span>      { <span class="prop">font-weight</span>: <span class="num">100</span>; }
+<span class="sel">.light</span>     { <span class="prop">font-weight</span>: <span class="num">300</span>; }
+<span class="sel">.normal</span>    { <span class="prop">font-weight</span>: <span class="num">400</span>; }
+<span class="sel">.medium</span>    { <span class="prop">font-weight</span>: <span class="num">500</span>; }
+<span class="sel">.semibold</span>  { <span class="prop">font-weight</span>: <span class="num">600</span>; }
+<span class="sel">.bold</span>      { <span class="prop">font-weight</span>: <span class="num">700</span>; }
+<span class="sel">.black</span>     { <span class="prop">font-weight</span>: <span class="num">900</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Relative keyword</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">strong</span> { <span class="prop">font-weight</span>: <span class="val">bolder</span>; } <span class="cmt">/* heavier than parent */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-line-height">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">line-height</span>
+        <span class="prop-brief">Vertical space between lines of text</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls the distance between baselines. A unitless number (like <code>1.6</code>) is preferred — it scales proportionally with font-size. For headings use ~1.1–1.3; for body text use 1.5–1.8.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Body text (unitless preferred)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">body</span> { <span class="prop">line-height</span>: <span class="num">1.6</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Tight heading</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span>, <span class="sel">h2</span> { <span class="prop">line-height</span>: <span class="num">1.1</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Single-line vertical center trick</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span> {
+  <span class="prop">height</span>: <span class="num">40</span><span class="unit">px</span>;
+  <span class="prop">line-height</span>: <span class="num">40</span><span class="unit">px</span>; <span class="cmt">/* matches height */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-letter-spacing">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">letter-spacing</span>
+        <span class="prop-brief">Space between characters (tracking)</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Adds or removes space between letters. Uppercase text and small labels often benefit from positive tracking. Body text can use slight negative values for tighter feel. Use <code>em</code> units so it scales with font size.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Spaced uppercase label</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.label</span> {
+  <span class="prop">text-transform</span>: <span class="val">uppercase</span>;
+  <span class="prop">letter-spacing</span>: <span class="num">0.1</span><span class="unit">em</span>;
+  <span class="prop">font-size</span>: <span class="num">0.75</span><span class="unit">rem</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Tight heading</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span> { <span class="prop">letter-spacing</span>: <span class="num">-0.03</span><span class="unit">em</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-text-align">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">text-align</span>
+        <span class="prop-brief">Horizontal text alignment</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Aligns inline content (text, inline elements) horizontally within its block container. <code>justify</code> stretches text to fill the full width — use with <code>hyphens: auto</code> for best results.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Center heading</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span> { <span class="prop">text-align</span>: <span class="val">center</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Justified article text</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">article p</span> {
+  <span class="prop">text-align</span>: <span class="val">justify</span>;
+  <span class="prop">hyphens</span>: <span class="val">auto</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-text-transform">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">text-transform</span>
+        <span class="prop-brief">Change case without modifying HTML</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Transforms text case in CSS — keeps original HTML content unchanged, which is good for accessibility and data integrity.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — All uppercase</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.badge</span>  { <span class="prop">text-transform</span>: <span class="val">uppercase</span>; }
+<span class="sel">.title</span>  { <span class="prop">text-transform</span>: <span class="val">capitalize</span>; } <span class="cmt">/* First Letter */</span>
+<span class="sel">.quiet</span>  { <span class="prop">text-transform</span>: <span class="val">lowercase</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-text-decoration">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">text-decoration</span>
+        <span class="prop-brief">Underline, overline, and strikethrough</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls lines drawn on, under, or through text. Can be styled with <code>text-decoration-color</code>, <code>text-decoration-style</code> (solid, dashed, wavy), and <code>text-underline-offset</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Remove underline from links</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">a</span> { <span class="prop">text-decoration</span>: <span class="val">none</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Styled underline</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">a</span> {
+  <span class="prop">text-decoration</span>: <span class="val">underline</span>;
+  <span class="prop">text-decoration-color</span>: <span class="str">#5b9cf6</span>;
+  <span class="prop">text-underline-offset</span>: <span class="num">3</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Wavy underline</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.error</span> {
+  <span class="prop">text-decoration</span>: <span class="val">underline wavy</span> <span class="str">red</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Strikethrough sale price</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.old-price</span> { <span class="prop">text-decoration</span>: <span class="val">line-through</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-white-space">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">white-space</span>
+        <span class="prop-brief">How whitespace and line breaks are handled</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls whether text wraps and how whitespace characters are treated. Essential for code blocks, single-line truncation, and preserving formatting.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — No wrap (truncate with ellipsis)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.truncate</span> {
+  <span class="prop">white-space</span>: <span class="val">nowrap</span>;
+  <span class="prop">overflow</span>: <span class="val">hidden</span>;
+  <span class="prop">text-overflow</span>: <span class="val">ellipsis</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Preserve formatting (code)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">pre</span> { <span class="prop">white-space</span>: <span class="val">pre-wrap</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 06 · COLOR & BACKGROUND
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch06" data-ch="06" data-title="Color &amp; Background" data-color="#e8734a">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 06</span>
+    <div>
+      <div class="ch-title">Color &amp; Background</div>
+      <div class="ch-desc">Text colors, backgrounds, gradients, and opacity — the visual palette of CSS.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-color">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">color</span>
+        <span class="prop-brief">Text and foreground color</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets the text color. Also affects the <code>currentColor</code> keyword, which can be used in other properties (borders, shadows, SVGs) to automatically match the text color.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — HEX color</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.title</span> { <span class="prop">color</span>: <span class="str">#1a1a2e</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — RGB with alpha</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.muted</span> { <span class="prop">color</span>: <span class="fn">rgba</span>(<span class="num">255</span>, <span class="num">255</span>, <span class="num">255</span>, <span class="num">0.6</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — HSL (easy to reason about)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.accent</span> { <span class="prop">color</span>: <span class="fn">hsl</span>(<span class="num">220</span>, <span class="num">90</span><span class="unit">%</span>, <span class="num">56</span><span class="unit">%</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — oklch (modern, perceptually uniform)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.vivid</span> { <span class="prop">color</span>: <span class="fn">oklch</span>(<span class="num">65</span><span class="unit">%</span> <span class="num">0.25</span> <span class="num">260</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — currentColor keyword</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.icon</span> {
+  <span class="prop">color</span>: <span class="str">#e8734a</span>;
+  <span class="prop">border</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="val">currentColor</span>; <span class="cmt">/* same orange */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Change color dynamically</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.style.<span class="prop">color</span> = <span class="str">'hsl(220, 90%, 56%)'</span>;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-background">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">background</span>
+        <span class="prop-brief">Background color, image, and more</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Shorthand for all background sub-properties. Backgrounds can layer multiple images/gradients separated by commas — the first one is on top.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Solid color</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> { <span class="prop">background</span>: <span class="str">#1e2030</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Background image with cover</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.hero</span> {
+  <span class="prop">background</span>: <span class="fn">url</span>(<span class="str">'hero.jpg'</span>) <span class="val">center/cover no-repeat</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Linear gradient</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.gradient</span> {
+  <span class="prop">background</span>: <span class="fn">linear-gradient</span>(<span class="num">135</span><span class="unit">deg</span>, <span class="str">#667eea</span>, <span class="str">#764ba2</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Radial gradient</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.glow</span> {
+  <span class="prop">background</span>: <span class="fn">radial-gradient</span>(<span class="val">circle at center</span>, <span class="str">#5b9cf6</span>, <span class="val">transparent</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Conic gradient (pie chart)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.pie</span> {
+  <span class="prop">background</span>: <span class="fn">conic-gradient</span>(
+    <span class="str">#e8734a</span> <span class="num">0</span><span class="unit">%</span> <span class="num">40</span><span class="unit">%</span>,
+    <span class="str">#5b9cf6</span> <span class="num">40</span><span class="unit">%</span> <span class="num">70</span><span class="unit">%</span>,
+    <span class="str">#4ade80</span> <span class="num">70</span><span class="unit">%</span> <span class="num">100</span><span class="unit">%</span>
+  );
+  <span class="prop">border-radius</span>: <span class="num">50</span><span class="unit">%</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Gradient text</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.gradient-text</span> {
+  <span class="prop">background</span>: <span class="fn">linear-gradient</span>(<span class="num">90</span><span class="unit">deg</span>, <span class="str">#e8734a</span>, <span class="str">#fbbf24</span>);
+  <span class="prop">-webkit-background-clip</span>: <span class="val">text</span>;
+  <span class="prop">-webkit-text-fill-color</span>: <span class="val">transparent</span>;
+}</pre>
+          </div>
+        </div>
+        <div class="live-preview">
+          <div class="live-label">Live Preview — Gradients</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <div style="width:80px;height:50px;border-radius:6px;background:linear-gradient(135deg,#667eea,#764ba2)"></div>
+            <div style="width:80px;height:50px;border-radius:6px;background:linear-gradient(135deg,#e8734a,#fbbf24)"></div>
+            <div style="width:80px;height:50px;border-radius:6px;background:radial-gradient(circle,#5b9cf6,#1a1a3e)"></div>
+            <div style="width:50px;height:50px;border-radius:50%;background:conic-gradient(#e8734a 0% 40%,#5b9cf6 40% 70%,#4ade80 70% 100%)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-opacity">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">opacity</span>
+        <span class="prop-brief">Transparency of the entire element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets transparency from <code>0</code> (invisible) to <code>1</code> (fully opaque). Affects the element AND all its children. To make only the background transparent, use a semi-transparent background color instead.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Dimmed on hover</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.img-link</span>       { <span class="prop">opacity</span>: <span class="num">1</span>; <span class="prop">transition</span>: <span class="val">opacity .2s</span>; }
+<span class="sel">.img-link:hover</span>  { <span class="prop">opacity</span>: <span class="num">0.75</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Disabled state</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn:disabled</span> { <span class="prop">opacity</span>: <span class="num">0.4</span>; <span class="prop">cursor</span>: <span class="val">not-allowed</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 07 · EFFECTS & FILTERS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch07" data-ch="07" data-title="Effects &amp; Filters" data-color="#22d3ee">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 07</span>
+    <div>
+      <div class="ch-title">Effects &amp; Filters</div>
+      <div class="ch-desc">box-shadow, filter, backdrop-filter, and text-shadow for visual depth.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-box-shadow">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">box-shadow</span>
+        <span class="prop-brief">Shadow under or around an element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Draws one or more shadows around an element. Syntax: <code>x y blur spread color</code>. Use <code>inset</code> keyword for inner shadows. Layer multiple shadows with commas.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Subtle card shadow</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> { <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">2</span><span class="unit">px</span> <span class="num">8</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">0.15</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Layered elevation shadow</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> {
+  <span class="prop">box-shadow</span>:
+    <span class="num">0</span> <span class="num">1</span><span class="unit">px</span> <span class="num">2</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.08</span>),
+    <span class="num">0</span> <span class="num">4</span><span class="unit">px</span> <span class="num">16</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.12</span>),
+    <span class="num">0</span> <span class="num">8</span><span class="unit">px</span> <span class="num">32</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.08</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Glow effect</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.glow-btn</span> {
+  <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">0</span> <span class="num">20</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">91</span>,<span class="num">156</span>,<span class="num">246</span>,<span class="num">0.5</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Inset (inner) shadow</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.input</span> { <span class="prop">box-shadow</span>: <span class="val">inset</span> <span class="num">0</span> <span class="num">2</span><span class="unit">px</span> <span class="num">4</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">0.15</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Spread for outline ring</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.focus-ring</span> {
+  <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">0</span> <span class="num">0</span> <span class="num">3</span><span class="unit">px</span> <span class="str">#5b9cf6</span>; <span class="cmt">/* no blur, just spread */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-filter">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">filter</span>
+        <span class="prop-brief">Visual filters: blur, grayscale, brightness, etc.</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applies visual processing effects to an element. Multiple filters can be chained with spaces. Applied to the element itself and its descendants.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Blur</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.frosted</span> { <span class="prop">filter</span>: <span class="fn">blur</span>(<span class="num">8</span><span class="unit">px</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Grayscale image</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">img</span>       { <span class="prop">filter</span>: <span class="fn">grayscale</span>(<span class="num">100</span><span class="unit">%</span>); <span class="prop">transition</span>: <span class="val">filter .3s</span>; }
+<span class="sel">img:hover</span> { <span class="prop">filter</span>: <span class="fn">grayscale</span>(<span class="num">0</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Brightness and contrast</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.photo</span> {
+  <span class="prop">filter</span>: <span class="fn">brightness</span>(<span class="num">1.2</span>) <span class="fn">contrast</span>(<span class="num">1.1</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Hue rotate (color shift)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.rainbow</span> {
+  <span class="prop">animation</span>: <span class="val">hueshift</span> <span class="num">3</span><span class="unit">s</span> <span class="val">linear infinite</span>;
+}
+<span class="at">@keyframes</span> <span class="val">hueshift</span> {
+  <span class="kw">to</span> { <span class="prop">filter</span>: <span class="fn">hue-rotate</span>(<span class="num">360</span><span class="unit">deg</span>); }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Drop shadow (transparent-aware)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.svg-icon</span> {
+  <span class="prop">filter</span>: <span class="fn">drop-shadow</span>(<span class="num">2</span><span class="unit">px</span> <span class="num">4</span><span class="unit">px</span> <span class="num">8</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.4</span>));
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-backdrop-filter">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">backdrop-filter</span>
+        <span class="prop-brief">Apply filters to the area behind an element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applies filter effects to whatever is <strong>behind</strong> the element, not the element itself. This is how the famous "glassmorphism" effect is achieved. Requires a semi-transparent background.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Glassmorphism card</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.glass-card</span> {
+  <span class="prop">background</span>: <span class="fn">rgba</span>(<span class="num">255</span>, <span class="num">255</span>, <span class="num">255</span>, <span class="num">0.1</span>);
+  <span class="prop">backdrop-filter</span>: <span class="fn">blur</span>(<span class="num">12</span><span class="unit">px</span>);
+  <span class="prop">border</span>: <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="fn">rgba</span>(<span class="num">255</span>,<span class="num">255</span>,<span class="num">255</span>,<span class="num">0.2</span>);
+  <span class="prop">border-radius</span>: <span class="num">16</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Blurred navbar</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.navbar</span> {
+  <span class="prop">position</span>: <span class="val">sticky</span>;
+  <span class="prop">top</span>: <span class="num">0</span>;
+  <span class="prop">background</span>: <span class="fn">rgba</span>(<span class="num">10</span>,<span class="num">12</span>,<span class="num">16</span>,<span class="num">0.7</span>);
+  <span class="prop">backdrop-filter</span>: <span class="fn">blur</span>(<span class="num">16</span><span class="unit">px</span>) <span class="fn">saturate</span>(<span class="num">1.5</span>);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-text-shadow">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">text-shadow</span>
+        <span class="prop-brief">Shadow behind text characters</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Adds shadow to text. Syntax: <code>x y blur color</code>. Multiple shadows separated by commas. No <code>spread</code> value unlike <code>box-shadow</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Subtle text shadow</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span> { <span class="prop">text-shadow</span>: <span class="num">0</span> <span class="num">2</span><span class="unit">px</span> <span class="num">4</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">0.3</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Glowing neon text</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.neon</span> {
+  <span class="prop">color</span>: <span class="str">#5b9cf6</span>;
+  <span class="prop">text-shadow</span>:
+    <span class="num">0</span> <span class="num">0</span> <span class="num">8</span><span class="unit">px</span> <span class="str">#5b9cf6</span>,
+    <span class="num">0</span> <span class="num">0</span> <span class="num">20</span><span class="unit">px</span> <span class="str">#5b9cf6</span>,
+    <span class="num">0</span> <span class="num">0</span> <span class="num">40</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">91</span>,<span class="num">156</span>,<span class="num">246</span>,<span class="num">.5</span>);
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 08 · TRANSITIONS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch08" data-ch="08" data-title="Transitions" data-color="#a78bfa">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 08</span>
+    <div>
+      <div class="ch-title">Transitions</div>
+      <div class="ch-desc">Smoothly animate between CSS states with simple, powerful transition properties.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-transition">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">transition</span>
+        <span class="prop-brief">Shorthand for smooth state changes</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Animates CSS property changes over time when a state changes (hover, focus, class change). Syntax: <code>property duration easing delay</code>. Use <code>all</code> to transition every changed property, or list specific ones for performance.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Hover color change</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span> {
+  <span class="prop">background</span>: <span class="str">#5b9cf6</span>;
+  <span class="prop">transition</span>: <span class="val">background .2s ease</span>;
+}
+<span class="sel">.btn:hover</span> { <span class="prop">background</span>: <span class="str">#3b7bd4</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Multiple properties</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> {
+  <span class="prop">transition</span>:
+    <span class="val">transform</span> <span class="num">.3</span><span class="unit">s</span> <span class="val">ease</span>,
+    <span class="val">box-shadow</span> <span class="num">.3</span><span class="unit">s</span> <span class="val">ease</span>;
+}
+<span class="sel">.card:hover</span> {
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-4</span><span class="unit">px</span>);
+  <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">12</span><span class="unit">px</span> <span class="num">40</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.2</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Longhand properties</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.el</span> {
+  <span class="prop">transition-property</span>: <span class="val">opacity</span>;
+  <span class="prop">transition-duration</span>: <span class="num">.3</span><span class="unit">s</span>;
+  <span class="prop">transition-timing-function</span>: <span class="fn">ease-in-out</span>;
+  <span class="prop">transition-delay</span>: <span class="num">.1</span><span class="unit">s</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-transition-timing">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">transition-timing-function</span>
+        <span class="prop-brief">Easing curves for transitions</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls the speed curve of the transition — how it accelerates and decelerates. Use <code>cubic-bezier()</code> for completely custom curves.</p>
+        <table class="vals-table"><thead><tr><th>Value</th><th>Feel</th></tr></thead><tbody>
+          <tr><td>ease</td><td>Slow start, fast middle, slow end (default)</td></tr>
+          <tr><td>linear</td><td>Constant speed</td></tr>
+          <tr><td>ease-in</td><td>Slow start, fast end</td></tr>
+          <tr><td>ease-out</td><td>Fast start, slow end (most natural for UI)</td></tr>
+          <tr><td>ease-in-out</td><td>Slow start and end</td></tr>
+          <tr><td>cubic-bezier()</td><td>Full custom control</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Smooth ease-out (natural feel)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.menu</span> { <span class="prop">transition</span>: <span class="val">transform .3s ease-out</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Spring-like cubic-bezier</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.spring</span> {
+  <span class="prop">transition</span>: <span class="val">transform .5s</span> <span class="fn">cubic-bezier</span>(<span class="num">0.34</span>, <span class="num">1.56</span>, <span class="num">0.64</span>, <span class="num">1</span>);
+  <span class="cmt">/* overshoots then settles */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-transition-delay">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">transition-delay</span>
+        <span class="prop-brief">Wait before starting the transition</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets a delay before the transition starts. Useful for staggered animations on multiple elements using a CSS variable trick.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Stagger with CSS variable</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.list-item</span> {
+  <span class="prop">transition</span>: <span class="val">opacity .4s</span>, <span class="val">transform .4s</span>;
+  <span class="prop">transition-delay</span>: <span class="fn">calc</span>(<span class="fn">var</span>(<span class="var">--i</span>, <span class="num">0</span>) * <span class="num">80</span><span class="unit">ms</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-html">HTML — Set delay index</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="aval">"list-item"</span> <span class="attr">style</span>=<span class="aval">"--i:0"</span><span class="tag">&gt;</span>First<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="aval">"list-item"</span> <span class="attr">style</span>=<span class="aval">"--i:1"</span><span class="tag">&gt;</span>Second<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="aval">"list-item"</span> <span class="attr">style</span>=<span class="aval">"--i:2"</span><span class="tag">&gt;</span>Third<span class="tag">&lt;/li&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 09 · ANIMATIONS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch09" data-ch="09" data-title="Animations" data-color="#f472b6">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 09</span>
+    <div>
+      <div class="ch-title">Animations</div>
+      <div class="ch-desc">@keyframes and the animation shorthand for multi-step, looping, and complex motion.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-keyframes">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">@keyframes</span>
+        <span class="prop-brief">Define the animation sequence</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Defines the intermediate steps of an animation. Use <code>from</code>/<code>to</code> for simple start/end, or percentage values for multi-step sequences.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fade in</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@keyframes</span> <span class="val">fadeIn</span> {
+  <span class="kw">from</span> { <span class="prop">opacity</span>: <span class="num">0</span>; }
+  <span class="kw">to</span>   { <span class="prop">opacity</span>: <span class="num">1</span>; }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Slide up from below</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@keyframes</span> <span class="val">slideUp</span> {
+  <span class="kw">from</span> { <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">20</span><span class="unit">px</span>); <span class="prop">opacity</span>: <span class="num">0</span>; }
+  <span class="kw">to</span>   { <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">0</span>);    <span class="prop">opacity</span>: <span class="num">1</span>; }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Shimmer loading effect</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@keyframes</span> <span class="val">shimmer</span> {
+  <span class="num">0</span><span class="unit">%</span>   { <span class="prop">background-position</span>: <span class="num">-200</span><span class="unit">%</span> <span class="num">0</span>; }
+  <span class="num">100</span><span class="unit">%</span> { <span class="prop">background-position</span>:  <span class="num">200</span><span class="unit">%</span> <span class="num">0</span>; }
+}
+<span class="sel">.skeleton</span> {
+  <span class="prop">background</span>: <span class="fn">linear-gradient</span>(<span class="num">90</span><span class="unit">deg</span>, <span class="str">#eee</span> <span class="num">25</span><span class="unit">%</span>, <span class="str">#ddd</span> <span class="num">50</span><span class="unit">%</span>, <span class="str">#eee</span> <span class="num">75</span><span class="unit">%</span>);
+  <span class="prop">background-size</span>: <span class="num">200</span><span class="unit">%</span>;
+  <span class="prop">animation</span>: <span class="val">shimmer</span> <span class="num">1.5</span><span class="unit">s</span> <span class="val">infinite</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-animation">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">animation</span>
+        <span class="prop-brief">Shorthand to apply a @keyframes animation</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Connects a <code>@keyframes</code> rule to an element. Syntax: <code>name duration easing delay count direction fill-mode play-state</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fade in on load</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.hero</span> { <span class="prop">animation</span>: <span class="val">fadeIn .6s ease-out both</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Infinite spin loader</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@keyframes</span> <span class="val">spin</span> { <span class="kw">to</span> { <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="num">360</span><span class="unit">deg</span>); } }
+<span class="sel">.spinner</span> { <span class="prop">animation</span>: <span class="val">spin 1s linear infinite</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Pause on hover</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.carousel</span>       { <span class="prop">animation-play-state</span>: <span class="val">running</span>; }
+<span class="sel">.carousel:hover</span> { <span class="prop">animation-play-state</span>: <span class="val">paused</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Respect reduced motion</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="prop">prefers-reduced-motion</span>: <span class="val">reduce</span>) {
+  <span class="sel">*</span> { <span class="prop">animation-duration</span>: <span class="num">.01</span><span class="unit">ms</span> <span class="val">!important</span>; }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Trigger animation class</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.classList.<span class="fn">add</span>(<span class="str">'animate'</span>);
+el.<span class="fn">addEventListener</span>(<span class="str">'animationend'</span>, () => {
+  el.classList.<span class="fn">remove</span>(<span class="str">'animate'</span>);
+}, { <span class="prop">once</span>: <span class="kw">true</span> });</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 10 · TRANSFORMS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch10" data-ch="10" data-title="Transforms" data-color="#fbbf24">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 10</span>
+    <div>
+      <div class="ch-title">Transforms</div>
+      <div class="ch-desc">Move, scale, rotate, and skew elements in 2D and 3D space.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-transform">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">transform</span>
+        <span class="prop-brief">Translate, scale, rotate, skew</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applies one or more transform functions to an element. Multiple functions are applied in order from right to left. Transforms do NOT affect document flow — other elements are unaffected. GPU-accelerated, so great for animations.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Translate (move)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.moved</span> { <span class="prop">transform</span>: <span class="fn">translateX</span>(<span class="num">50</span><span class="unit">px</span>); }
+<span class="sel">.moved2</span>{ <span class="prop">transform</span>: <span class="fn">translate</span>(<span class="num">20</span><span class="unit">px</span>, <span class="num">-10</span><span class="unit">px</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Scale (zoom)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.zoom</span>      { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">1.1</span>); }
+<span class="sel">.zoom-x</span>    { <span class="prop">transform</span>: <span class="fn">scaleX</span>(<span class="num">2</span>); }
+<span class="sel">.thumbnail:hover</span> { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">1.05</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Rotate</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.icon</span>     { <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="num">45</span><span class="unit">deg</span>); }
+<span class="sel">.chevron</span>  { <span class="prop">transform</span>: <span class="fn">rotate</span>(<span class="num">-90</span><span class="unit">deg</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Skew</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.slanted</span> { <span class="prop">transform</span>: <span class="fn">skewX</span>(<span class="num">-10</span><span class="unit">deg</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Chain multiple transforms</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card:hover</span> {
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-6</span><span class="unit">px</span>) <span class="fn">scale</span>(<span class="num">1.02</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — 3D perspective flip</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.scene</span>    { <span class="prop">perspective</span>: <span class="num">1000</span><span class="unit">px</span>; }
+<span class="sel">.card</span>     { <span class="prop">transform-style</span>: <span class="val">preserve-3d</span>; <span class="prop">transition</span>: <span class="val">transform .6s</span>; }
+<span class="sel">.card.flip</span>{ <span class="prop">transform</span>: <span class="fn">rotateY</span>(<span class="num">180</span><span class="unit">deg</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Apply transform</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.style.<span class="prop">transform</span> = <span class="str">`translateX(<span class="num">${x}</span>px) rotate(<span class="num">${angle}</span>deg)`</span>;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-transform-origin">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">transform-origin</span>
+        <span class="prop-brief">The pivot point for transforms</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Sets the point around which transforms are applied. Default is <code>center center</code> (50% 50%). Change it to rotate around corners or edges.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Rotate from top-left corner</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.page-turn</span> {
+  <span class="prop">transform-origin</span>: <span class="val">top left</span>;
+  <span class="prop">transform</span>: <span class="fn">rotateY</span>(<span class="num">-30</span><span class="unit">deg</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Scale from bottom center</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tooltip</span> {
+  <span class="prop">transform-origin</span>: <span class="val">bottom center</span>;
+  <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">0</span>);
+}
+<span class="sel">.tooltip.show</span> { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">1</span>); }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 11 · SELECTORS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch11" data-ch="11" data-title="Selectors" data-color="#4ade80">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 11</span>
+    <div>
+      <div class="ch-title">Selectors</div>
+      <div class="ch-desc">Target elements precisely — type, class, ID, attribute, combinator, and modern functional selectors.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-basic-selectors">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">Type, Class &amp; ID Selectors</span>
+        <span class="prop-brief">The three fundamental selector types</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Type selectors match HTML elements by tag name. Class selectors (<code>.</code>) match any element with that class. ID selectors (<code>#</code>) match one unique element. Classes are preferred for styling; IDs for anchors and JavaScript hooks.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Type selector</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">p</span>     { <span class="prop">color</span>: <span class="str">#333</span>; }
+<span class="sel">h1</span>    { <span class="prop">font-size</span>: <span class="num">2</span><span class="unit">rem</span>; }
+<span class="sel">input</span> { <span class="prop">border</span>: <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#ccc</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Class selector</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span>    { <span class="prop">border-radius</span>: <span class="num">12</span><span class="unit">px</span>; }
+<span class="sel">.btn</span>     { <span class="prop">padding</span>: <span class="num">8</span><span class="unit">px</span> <span class="num">16</span><span class="unit">px</span>; }
+<span class="sel">.hidden</span>  { <span class="prop">display</span>: <span class="val">none</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — ID selector</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">#main-nav</span> { <span class="prop">position</span>: <span class="val">sticky</span>; <span class="prop">top</span>: <span class="num">0</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Multi-class element</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* Matches element that has BOTH classes */</span>
+<span class="sel">.btn.btn-primary</span> { <span class="prop">background</span>: <span class="str">#5b9cf6</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-attribute-selectors">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">Attribute Selectors</span>
+        <span class="prop-brief">Select based on HTML attributes and values</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Target elements based on the presence or value of their HTML attributes. Very powerful for styling form elements or links without adding extra classes.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Has attribute</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">a[href]</span>          { <span class="prop">color</span>: <span class="str">#5b9cf6</span>; } <span class="cmt">/* has href */</span>
+<span class="sel">input[disabled]</span>  { <span class="prop">opacity</span>: <span class="num">0.5</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Exact value match</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">input[type="text"]</span>     { <span class="prop">border</span>: <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#ccc</span>; }
+<span class="sel">input[type="submit"]</span>   { <span class="prop">background</span>: <span class="str">#5b9cf6</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Starts with / ends with / contains</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">a[href^="https"]</span>  { } <span class="cmt">/* starts with https */</span>
+<span class="sel">a[href$=".pdf"]</span>   { } <span class="cmt">/* ends with .pdf */</span>
+<span class="sel">a[href*="docs"]</span>   { } <span class="cmt">/* contains docs */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-combinators">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">Combinators</span>
+        <span class="prop-brief">Select based on DOM relationships</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Combine selectors to target elements based on their relationship in the HTML tree.</p>
+        <table class="vals-table"><thead><tr><th>Combinator</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td>A B</td><td>Descendant — B anywhere inside A</td></tr>
+          <tr><td>A > B</td><td>Child — B direct child of A</td></tr>
+          <tr><td>A + B</td><td>Adjacent sibling — B immediately after A</td></tr>
+          <tr><td>A ~ B</td><td>General sibling — any B after A</td></tr>
+        </tbody></table>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Descendant</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">nav a</span> { <span class="prop">color</span>: <span class="str">#fff</span>; } <span class="cmt">/* all links inside nav */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Direct child only</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">ul > li</span> { <span class="prop">list-style</span>: <span class="val">none</span>; } <span class="cmt">/* direct li only */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Label + input (adjacent)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">label + input</span> { <span class="prop">margin-top</span>: <span class="num">4</span><span class="unit">px</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — All siblings after heading</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h2 ~ p</span> { <span class="prop">font-size</span>: <span class="num">0.95</span><span class="unit">rem</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-modern-selectors">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">:is() / :where() / :not() / :has()</span>
+        <span class="prop-brief">Modern functional pseudo-class selectors</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Powerful modern selectors that reduce repetition and enable parent selection. <code>:is()</code> takes the specificity of its most specific argument. <code>:where()</code> always has zero specificity. <code>:has()</code> is the long-awaited "parent selector".</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — :is() reduces repetition</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* Old way */</span>
+<span class="sel">h1 a, h2 a, h3 a</span> { <span class="prop">color</span>: <span class="val">inherit</span>; }
+
+<span class="cmt">/* Modern way */</span>
+<span class="sel">:is(h1, h2, h3) a</span> { <span class="prop">color</span>: <span class="val">inherit</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — :not() to exclude</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* All buttons except disabled */</span>
+<span class="sel">.btn:not(:disabled)</span> { <span class="prop">cursor</span>: <span class="val">pointer</span>; }
+
+<span class="cmt">/* All li except last */</span>
+<span class="sel">li:not(:last-child)</span> { <span class="prop">border-bottom</span>: <span class="num">1</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#eee</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — :has() parent selector</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* Card that contains an image */</span>
+<span class="sel">.card:has(img)</span> { <span class="prop">padding-top</span>: <span class="num">0</span>; }
+
+<span class="cmt">/* Form with invalid input */</span>
+<span class="sel">form:has(input:invalid)</span> { <span class="prop">border-color</span>: <span class="str">red</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 12 · PSEUDO-CLASSES & ELEMENTS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch12" data-ch="12" data-title="Pseudo-classes &amp; Elements" data-color="#f472b6">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 12</span>
+    <div>
+      <div class="ch-title">Pseudo-classes &amp; Elements</div>
+      <div class="ch-desc">Style elements based on state, position, or inject virtual content with ::before/::after.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-state-pseudos">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">:hover / :focus / :active / :visited</span>
+        <span class="prop-brief">Interaction state pseudo-classes</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Style elements based on user interaction. Always apply hover effects with <code>@media (hover: hover)</code> to avoid "sticky hover" on touchscreens.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Hover state</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn:hover</span> { <span class="prop">background</span>: <span class="str">#3b7bd4</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Focus visible (accessibility)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn:focus-visible</span> {
+  <span class="prop">outline</span>: <span class="num">2</span><span class="unit">px</span> <span class="val">solid</span> <span class="str">#5b9cf6</span>;
+  <span class="prop">outline-offset</span>: <span class="num">2</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Active (press) state</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn:active</span> { <span class="prop">transform</span>: <span class="fn">scale</span>(<span class="num">0.97</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Touch-safe hover</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="prop">hover</span>: <span class="val">hover</span>) {
+  <span class="sel">.card:hover</span> { <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-4</span><span class="unit">px</span>); }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-nth-child">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">:nth-child() / :first-child / :last-child</span>
+        <span class="prop-brief">Select by position in parent</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Target elements based on their position among siblings. <code>:nth-child()</code> accepts formulas like <code>2n</code> (even), <code>2n+1</code> (odd), or specific numbers.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — First and last child</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">li:first-child</span> { <span class="prop">border-top</span>: <span class="val">none</span>; }
+<span class="sel">li:last-child</span>  { <span class="prop">border-bottom</span>: <span class="val">none</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Zebra striping</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">tr:nth-child(even)</span> { <span class="prop">background</span>: <span class="str">#f5f5f5</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Every 3rd item</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.item:nth-child(3n)</span> { <span class="prop">margin-right</span>: <span class="num">0</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Only child</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.tag:only-child</span> { <span class="prop">margin</span>: <span class="num">0</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-before-after">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">::before / ::after</span>
+        <span class="prop-brief">Insert virtual content before/after an element</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Creates a pseudo-element that is a child of the selected element. Must have a <code>content</code> property (can be empty string <code>""</code>). Used for decorative elements, overlays, labels, and animated effects.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Decorative quote marks</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">blockquote::before</span> { <span class="prop">content</span>: <span class="str">'"'</span>; <span class="prop">font-size</span>: <span class="num">3</span><span class="unit">em</span>; }
+<span class="sel">blockquote::after</span>  { <span class="prop">content</span>: <span class="str">'"'</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Dark overlay on image</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.hero</span> { <span class="prop">position</span>: <span class="val">relative</span>; }
+<span class="sel">.hero::after</span> {
+  <span class="prop">content</span>: <span class="str">""</span>;
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">inset</span>: <span class="num">0</span>;
+  <span class="prop">background</span>: <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.4</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Animated underline hover</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.link</span>         { <span class="prop">position</span>: <span class="val">relative</span>; <span class="prop">text-decoration</span>: <span class="val">none</span>; }
+<span class="sel">.link::after</span>  {
+  <span class="prop">content</span>: <span class="str">""</span>;
+  <span class="prop">position</span>: <span class="val">absolute</span>;
+  <span class="prop">bottom</span>: <span class="num">-2</span><span class="unit">px</span>; <span class="prop">left</span>: <span class="num">0</span>;
+  <span class="prop">width</span>: <span class="num">0</span>; <span class="prop">height</span>: <span class="num">2</span><span class="unit">px</span>;
+  <span class="prop">background</span>: <span class="val">currentColor</span>;
+  <span class="prop">transition</span>: <span class="val">width .3s ease</span>;
+}
+<span class="sel">.link:hover::after</span> { <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>; }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-form-pseudos">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">:checked / :disabled / :placeholder / ::selection</span>
+        <span class="prop-brief">Form and content pseudo-classes</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Target form element states and selected text. These make it possible to style complex form UIs purely in CSS.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Custom checkbox with :checked</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">input[type="checkbox"]:checked + label</span> {
+  <span class="prop">color</span>: <span class="str">#4ade80</span>;
+  <span class="prop">font-weight</span>: <span class="num">600</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Styled placeholder text</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">input::placeholder</span> {
+  <span class="prop">color</span>: <span class="str">#aaa</span>;
+  <span class="prop">font-style</span>: <span class="val">italic</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Custom text selection color</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">::selection</span> {
+  <span class="prop">background</span>: <span class="str">#e8734a</span>;
+  <span class="prop">color</span>: <span class="str">#fff</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 13 · VARIABLES & FUNCTIONS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch13" data-ch="13" data-title="Variables &amp; Functions" data-color="#22d3ee">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 13</span>
+    <div>
+      <div class="ch-title">Variables &amp; Functions</div>
+      <div class="ch-desc">CSS custom properties, calc(), clamp(), and other built-in CSS functions.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-custom-properties">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">--custom-property / var()</span>
+        <span class="prop-brief">CSS variables (custom properties)</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">CSS variables are reusable values defined with <code>--name</code> and accessed with <code>var(--name)</code>. They cascade and inherit like regular CSS, can be changed with JavaScript, and enable dynamic theming without class toggling.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Define a design token system</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">:root</span> {
+  <span class="var">--color-primary</span>:  <span class="str">#5b9cf6</span>;
+  <span class="var">--color-success</span>:  <span class="str">#4ade80</span>;
+  <span class="var">--color-danger</span>:   <span class="str">#f87171</span>;
+  <span class="var">--space-sm</span>: <span class="num">8</span><span class="unit">px</span>;
+  <span class="var">--space-md</span>: <span class="num">16</span><span class="unit">px</span>;
+  <span class="var">--space-lg</span>: <span class="num">32</span><span class="unit">px</span>;
+  <span class="var">--radius</span>:   <span class="num">8</span><span class="unit">px</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Use variables</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn-primary</span> {
+  <span class="prop">background</span>: <span class="fn">var</span>(<span class="var">--color-primary</span>);
+  <span class="prop">padding</span>: <span class="fn">var</span>(<span class="var">--space-sm</span>) <span class="fn">var</span>(<span class="var">--space-md</span>);
+  <span class="prop">border-radius</span>: <span class="fn">var</span>(<span class="var">--radius</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Dark mode with variables</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">:root</span> { <span class="var">--bg</span>: <span class="str">#fff</span>; <span class="var">--text</span>: <span class="str">#333</span>; }
+<span class="at">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="val">dark</span>) {
+  <span class="sel">:root</span> { <span class="var">--bg</span>: <span class="str">#0c0d12</span>; <span class="var">--text</span>: <span class="str">#e6e8f0</span>; }
+}
+<span class="sel">body</span> { <span class="prop">background</span>: <span class="fn">var</span>(<span class="var">--bg</span>); <span class="prop">color</span>: <span class="fn">var</span>(<span class="var">--text</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Update CSS variable</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">// Set on root (global)</span>
+document.documentElement.style
+  .<span class="fn">setProperty</span>(<span class="str">'--color-primary'</span>, <span class="str">'#e8734a'</span>);
+
+<span class="cmt">// Read CSS variable</span>
+<span class="kw">const</span> val = <span class="fn">getComputedStyle</span>(document.documentElement)
+  .<span class="fn">getPropertyValue</span>(<span class="str">'--color-primary'</span>);</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-calc">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">calc()</span>
+        <span class="prop-brief">Mix units in math expressions</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Performs calculations to determine CSS values. The real power is mixing different units — you can't add <code>100% - 20px</code> without <code>calc()</code>. Supports <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Full width minus sidebar</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.content</span> { <span class="prop">width</span>: <span class="fn">calc</span>(<span class="num">100</span><span class="unit">%</span> - <span class="num">280</span><span class="unit">px</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Stagger delays</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.item</span> {
+  <span class="prop">transition-delay</span>: <span class="fn">calc</span>(<span class="fn">var</span>(<span class="var">--i</span>) * <span class="num">50</span><span class="unit">ms</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — With CSS variables</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.grid</span> {
+  <span class="prop">gap</span>: <span class="fn">var</span>(<span class="var">--gap</span>, <span class="num">16</span><span class="unit">px</span>);
+  <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">auto-fill</span>,
+    <span class="fn">minmax</span>(<span class="fn">calc</span>(<span class="fn">var</span>(<span class="var">--card-min</span>, <span class="num">260</span><span class="unit">px</span>)), <span class="num">1</span><span class="unit">fr</span>));
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-clamp">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">clamp() / min() / max()</span>
+        <span class="prop-brief">Constraint functions for responsive values</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc"><code>clamp(min, preferred, max)</code> clamps a value between a minimum and maximum. <code>min()</code> returns the smallest value, <code>max()</code> returns the largest. Together they replace many media queries.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fluid font size</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">h1</span> { <span class="prop">font-size</span>: <span class="fn">clamp</span>(<span class="num">1.5</span><span class="unit">rem</span>, <span class="num">5</span><span class="unit">vw</span>, <span class="num">3</span><span class="unit">rem</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Fluid spacing</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.section</span> { <span class="prop">padding</span>: <span class="fn">clamp</span>(<span class="num">24</span><span class="unit">px</span>, <span class="num">6</span><span class="unit">vw</span>, <span class="num">80</span><span class="unit">px</span>); }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — max() ensure minimum font size</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">p</span> { <span class="prop">font-size</span>: <span class="fn">max</span>(<span class="num">1</span><span class="unit">rem</span>, <span class="num">2</span><span class="unit">vw</span>); } <span class="cmt">/* never below 1rem */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 14 · RESPONSIVE & MEDIA QUERIES
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch14" data-ch="14" data-title="Responsive Design" data-color="#fb923c">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 14</span>
+    <div>
+      <div class="ch-title">Responsive Design</div>
+      <div class="ch-desc">@media queries, container queries, and user preference queries for adaptive layouts.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-media-queries">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">@media</span>
+        <span class="prop-brief">Conditional styles based on viewport</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Applies styles only when certain conditions are met. Always write mobile-first: start with small screen styles, then add breakpoints with <code>min-width</code> for larger screens.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Mobile-first breakpoints</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="cmt">/* Default = mobile */</span>
+<span class="sel">.grid</span> { <span class="prop">grid-template-columns</span>: <span class="num">1</span><span class="unit">fr</span>; }
+
+<span class="cmt">/* Tablet */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="num">768</span><span class="unit">px</span>) {
+  <span class="sel">.grid</span> { <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">2</span>, <span class="num">1</span><span class="unit">fr</span>); }
+}
+
+<span class="cmt">/* Desktop */</span>
+<span class="at">@media</span> (<span class="prop">min-width</span>: <span class="num">1200</span><span class="unit">px</span>) {
+  <span class="sel">.grid</span> { <span class="prop">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="num">3</span>, <span class="num">1</span><span class="unit">fr</span>); }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Range syntax (modern)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="num">768</span><span class="unit">px</span> <= <span class="prop">width</span> < <span class="num">1200</span><span class="unit">px</span>) {
+  <span class="cmt">/* Tablet only */</span>
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Orientation</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="prop">orientation</span>: <span class="val">landscape</span>) {
+  <span class="sel">.hero</span> { <span class="prop">height</span>: <span class="num">80</span><span class="unit">vh</span>; }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-preference-queries">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">prefers-color-scheme / prefers-reduced-motion</span>
+        <span class="prop-brief">Respect user OS preferences</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Match the user's operating system preferences. Always provide a reduced-motion alternative for accessibility — some users experience nausea from animations.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Dark mode</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="prop">prefers-color-scheme</span>: <span class="val">dark</span>) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="str">#0c0d12</span>; <span class="prop">color</span>: <span class="str">#e6e8f0</span>; }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Disable animations for motion-sensitive users</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> (<span class="prop">prefers-reduced-motion</span>: <span class="val">reduce</span>) {
+  <span class="sel">*</span> {
+    <span class="prop">animation-duration</span>: <span class="num">.01</span><span class="unit">ms</span> <span class="val">!important</span>;
+    <span class="prop">transition-duration</span>: <span class="num">.01</span><span class="unit">ms</span> <span class="val">!important</span>;
+  }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Check preference</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="kw">const</span> isDark = window.<span class="fn">matchMedia</span>(<span class="str">'(prefers-color-scheme: dark)'</span>).matches;
+<span class="kw">const</span> noMotion = window.<span class="fn">matchMedia</span>(<span class="str">'(prefers-reduced-motion: reduce)'</span>).matches;</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-container-queries">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">@container</span>
+        <span class="prop-brief">Style based on parent container size</span>
+        <span class="prop-toggle">▼</span>
+        <span class="tag-badge tag-new">modern</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Unlike <code>@media</code> which is relative to the viewport, <code>@container</code> queries let you style elements based on the size of their parent container. Perfect for truly reusable components.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Define a container</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card-wrapper</span> {
+  <span class="prop">container-type</span>: <span class="val">inline-size</span>;
+  <span class="prop">container-name</span>: <span class="val">card</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Query the container</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre"><span class="at">@container</span> <span class="val">card</span> (<span class="prop">min-width</span>: <span class="num">500</span><span class="unit">px</span>) {
+  <span class="sel">.card</span> { <span class="prop">flex-direction</span>: <span class="val">row</span>; }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-print">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">@media print</span>
+        <span class="prop-brief">Styles for printing</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Apply styles only when the page is being printed. Hide navigation, ads, and interactive elements. Ensure readable fonts and good contrast for ink.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Print stylesheet</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@media</span> <span class="val">print</span> {
+  <span class="sel">nav, aside, footer, .btn</span> { <span class="prop">display</span>: <span class="val">none</span>; }
+  <span class="sel">body</span> { <span class="prop">font-size</span>: <span class="num">12</span><span class="unit">pt</span>; <span class="prop">color</span>: <span class="str">#000</span>; }
+  <span class="sel">a</span>    { <span class="prop">text-decoration</span>: <span class="val">underline</span>; }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 15 · CURSOR & POINTER
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch15" data-ch="15" data-title="Cursor &amp; Interaction" data-color="#4ade80">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 15</span>
+    <div>
+      <div class="ch-title">Cursor &amp; Interaction</div>
+      <div class="ch-desc">cursor, pointer-events, user-select, scroll-behavior, and appearance.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-cursor">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">cursor</span>
+        <span class="prop-brief">Change the mouse cursor icon</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls what cursor icon appears when hovering over an element. This is a key affordance — users learn from cursors what is interactive.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Common cursor values</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span>          { <span class="prop">cursor</span>: <span class="val">pointer</span>; }
+<span class="sel">.disabled</span>     { <span class="prop">cursor</span>: <span class="val">not-allowed</span>; }
+<span class="sel">.resizable</span>    { <span class="prop">cursor</span>: <span class="val">ew-resize</span>; }
+<span class="sel">.loading</span>      { <span class="prop">cursor</span>: <span class="val">wait</span>; }
+<span class="sel">.crosshair</span>    { <span class="prop">cursor</span>: <span class="val">crosshair</span>; }
+<span class="sel">.text</span>         { <span class="prop">cursor</span>: <span class="val">text</span>; }
+<span class="sel">.grab</span>         { <span class="prop">cursor</span>: <span class="val">grab</span>; }
+<span class="sel">.grabbing</span>     { <span class="prop">cursor</span>: <span class="val">grabbing</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Custom cursor image</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.canvas</span> {
+  <span class="prop">cursor</span>: <span class="fn">url</span>(<span class="str">'pencil.cur'</span>), <span class="val">crosshair</span>;
+  <span class="cmt">/* custom image + fallback */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-pointer-events">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">pointer-events</span>
+        <span class="prop-brief">Enable or disable mouse interaction</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls whether an element receives pointer events (clicks, hover, etc). <code>none</code> makes an element invisible to the mouse — clicks pass through it.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Click-through overlay</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.overlay</span>  { <span class="prop">pointer-events</span>: <span class="val">none</span>; }
+<span class="sel">.overlay:hover</span> { <span class="prop">opacity</span>: <span class="num">0.5</span>; } <span class="cmt">/* won't fire */</span></pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Disable button while loading</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn.loading</span> {
+  <span class="prop">pointer-events</span>: <span class="val">none</span>;
+  <span class="prop">opacity</span>: <span class="num">0.6</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-user-select">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">user-select</span>
+        <span class="prop-brief">Control text selection behavior</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls whether users can select/highlight text. <code>none</code> prevents selection — useful for UI labels, buttons, and drag handles.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Prevent button label selection</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.btn</span>  { <span class="prop">user-select</span>: <span class="val">none</span>; }
+<span class="sel">.drag</span> { <span class="prop">user-select</span>: <span class="val">none</span>; <span class="prop">cursor</span>: <span class="val">grab</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Select all on click (code)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.copyable</span> { <span class="prop">user-select</span>: <span class="val">all</span>; } <span class="cmt">/* one click selects all */</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-scroll-behavior">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">scroll-behavior / scroll-snap</span>
+        <span class="prop-brief">Control scrolling smoothness and snapping</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc"><code>scroll-behavior: smooth</code> animates anchor link scrolling. The scroll snap properties create carousel and full-page scroll effects purely in CSS.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Smooth anchor scroll</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">html</span> { <span class="prop">scroll-behavior</span>: <span class="val">smooth</span>; }</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — CSS carousel with scroll snap</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.carousel</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+  <span class="prop">overflow-x</span>: <span class="val">scroll</span>;
+  <span class="prop">scroll-snap-type</span>: <span class="val">x mandatory</span>;
+}
+<span class="sel">.slide</span> {
+  <span class="prop">flex-shrink</span>: <span class="num">0</span>;
+  <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>;
+  <span class="prop">scroll-snap-align</span>: <span class="val">start</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CH 16 · ADVANCED & MODERN CSS
+══════════════════════════════════════════════════════════ -->
+<section class="chapter" id="ch16" data-ch="16" data-title="Advanced &amp; Modern CSS" data-color="#a78bfa">
+  <div class="ch-header">
+    <span class="ch-num">Chapter 16</span>
+    <div>
+      <div class="ch-title">Advanced &amp; Modern CSS</div>
+      <div class="ch-desc">aspect-ratio, object-fit, @layer, CSS nesting, and other modern techniques.</div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card" id="p-aspect-ratio">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">aspect-ratio</span>
+        <span class="prop-brief">Maintain proportional dimensions</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Defines a preferred aspect ratio for an element. No more padding-bottom hacks for responsive video embeds. Replaces the old <code>padding-top: 56.25%</code> trick.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Responsive video</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.video-embed</span> {
+  <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>;
+  <span class="prop">aspect-ratio</span>: <span class="num">16</span> / <span class="num">9</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Square card thumbnail</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.thumbnail</span> {
+  <span class="prop">width</span>: <span class="num">100</span><span class="unit">%</span>;
+  <span class="prop">aspect-ratio</span>: <span class="num">1</span>;
+  <span class="prop">object-fit</span>: <span class="val">cover</span>;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-object-fit">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">object-fit / object-position</span>
+        <span class="prop-brief">How img/video fills its container</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Controls how an <code>&lt;img&gt;</code> or <code>&lt;video&gt;</code> is resized to fit its container. <code>cover</code> fills without distortion (crops if needed). <code>contain</code> fits entirely (may letterbox).</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Cover fit (most common)</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.avatar</span> {
+  <span class="prop">width</span>: <span class="num">80</span><span class="unit">px</span>; <span class="prop">height</span>: <span class="num">80</span><span class="unit">px</span>;
+  <span class="prop">object-fit</span>: <span class="val">cover</span>;
+  <span class="prop">border-radius</span>: <span class="num">50</span><span class="unit">%</span>;
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Control focal point</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.portrait</span> {
+  <span class="prop">object-fit</span>: <span class="val">cover</span>;
+  <span class="prop">object-position</span>: <span class="val">top center</span>; <span class="cmt">/* focus on face */</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-css-nesting">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">CSS Nesting</span>
+        <span class="prop-brief">Native nesting without preprocessors</span>
+        <span class="prop-toggle">▼</span>
+        <span class="tag-badge tag-new">modern</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Native CSS nesting (now in all major browsers) lets you nest selectors inside each other, just like Sass/SCSS — no preprocessor required.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Nested hover and modifier</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.card</span> {
+  <span class="prop">background</span>: <span class="str">#fff</span>;
+  <span class="prop">border-radius</span>: <span class="num">12</span><span class="unit">px</span>;
+
+  <span class="sel">&:hover</span> {
+    <span class="prop">box-shadow</span>: <span class="num">0</span> <span class="num">8</span><span class="unit">px</span> <span class="num">24</span><span class="unit">px</span> <span class="fn">rgba</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">.1</span>);
+  }
+
+  <span class="sel">& .card-title</span> {
+    <span class="prop">font-size</span>: <span class="num">1.2</span><span class="unit">rem</span>;
+    <span class="prop">font-weight</span>: <span class="num">600</span>;
+  }
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Nested media query</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.nav</span> {
+  <span class="prop">display</span>: <span class="val">flex</span>;
+
+  <span class="at">@media</span> (<span class="prop">max-width</span>: <span class="num">768</span><span class="unit">px</span>) {
+    <span class="prop">flex-direction</span>: <span class="val">column</span>;
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-layer">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">@layer</span>
+        <span class="prop-brief">Control the cascade with layers</span>
+        <span class="prop-toggle">▼</span>
+        <span class="tag-badge tag-new">modern</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Named cascade layers give you explicit control over specificity order. Styles in later layers always win over earlier ones — without needing higher specificity selectors.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Define layer order</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="at">@layer</span> <span class="val">reset, base, components, utilities</span>;
+
+<span class="at">@layer</span> <span class="val">reset</span>      { <span class="sel">*</span> { <span class="prop">box-sizing</span>: <span class="val">border-box</span>; } }
+<span class="at">@layer</span> <span class="val">base</span>       { <span class="sel">body</span> { <span class="prop">font-size</span>: <span class="num">1</span><span class="unit">rem</span>; } }
+<span class="at">@layer</span> <span class="val">components</span> { <span class="sel">.btn</span> { <span class="prop">padding</span>: <span class="num">8</span><span class="unit">px</span> <span class="num">16</span><span class="unit">px</span>; } }
+<span class="at">@layer</span> <span class="val">utilities</span>  { <span class="sel">.hidden</span> { <span class="prop">display</span>: <span class="val">none</span>; } }</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="prop-card" id="p-will-change">
+      <div class="prop-head" onclick="toggle(this)">
+        <span class="prop-name">will-change</span>
+        <span class="prop-brief">Hint browser for upcoming animations</span>
+        <span class="prop-toggle">▼</span>
+      </div>
+      <div class="prop-body">
+        <p class="prop-desc">Hints to the browser which properties will be animated, allowing it to create a GPU layer ahead of time. Use sparingly — overuse causes memory waste. Add dynamically before animation, remove after.</p>
+        <div class="snippets">
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-css">CSS — Pre-optimize transform animation</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre><span class="sel">.animated-card:hover</span> {
+  <span class="prop">will-change</span>: <span class="val">transform</span>;
+  <span class="prop">transform</span>: <span class="fn">translateY</span>(<span class="num">-4</span><span class="unit">px</span>);
+}</pre>
+          </div>
+          <div class="snippet">
+            <div class="snip-head"><span class="snip-label lang-js">JavaScript — Dynamic will-change</span><button class="snip-copy" onclick="copy(this)">copy</button></div>
+            <pre>el.<span class="fn">addEventListener</span>(<span class="str">'mouseenter'</span>, () => {
+  el.style.willChange = <span class="str">'transform'</span>;
+});
+el.<span class="fn">addEventListener</span>(<span class="str">'mouseleave'</span>, () => {
+  el.style.willChange = <span class="str">'auto'</span>; <span class="cmt">/* cleanup */</span>
+});</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main><!-- /main -->
+
+<script>
+// ── TOGGLE CARDS ──────────────────────────────────
+function toggle(head) {
+  const card = head.closest('.prop-card');
+  card.classList.toggle('open');
+}
+
+// ── COPY SNIPPETS ─────────────────────────────────
+function copy(btn) {
+  const pre = btn.closest('.snippet').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 1800);
+  });
+}
+
+// ── BUILD SIDEBAR ──────────────────────────────────
+const sbEl = document.getElementById('sb-chapters');
+document.querySelectorAll('.chapter').forEach(ch => {
+  const num   = ch.dataset.ch;
+  const title = ch.dataset.title;
+  const color = ch.dataset.color;
+  const id    = ch.id;
+
+  // Collect properties
+  const props = ch.querySelectorAll('.prop-card');
+  const wrap  = document.createElement('div');
+  wrap.className = 'sb-ch';
+
+  const label = document.createElement('div');
+  label.className = 'sb-ch-title';
+  label.textContent = `Ch ${num} — ${title}`;
+  wrap.appendChild(label);
+
+  // Chapter link
+  const chLink = document.createElement('button');
+  chLink.className = 'sb-link';
+  chLink.innerHTML = `<span class="sb-dot" style="background:${color}"></span>${title}`;
+  chLink.onclick = () => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  wrap.appendChild(chLink);
+
+  // Prop links
+  props.forEach(pc => {
+    const name = pc.querySelector('.prop-name')?.textContent || '';
+    const link = document.createElement('button');
+    link.className = 'sb-link';
+    link.style.paddingLeft = '22px';
+    link.innerHTML = `<span style="font-family:var(--mono);font-size:.78rem;color:${color}">${name}</span>`;
+    link.onclick = () => {
+      pc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!pc.classList.contains('open')) {
+        pc.querySelector('.prop-head')?.click();
+      }
+    };
+    wrap.appendChild(link);
+  });
+
+  sbEl.appendChild(wrap);
+});
+
+// ── SEARCH ─────────────────────────────────────────
+const searchInput = document.getElementById('search');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) {
+    document.querySelectorAll('.prop-card').forEach(c => c.style.display = '');
+    document.querySelectorAll('.chapter').forEach(c => c.style.display = '');
+    return;
+  }
+  document.querySelectorAll('.chapter').forEach(ch => {
+    let any = false;
+    ch.querySelectorAll('.prop-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const show = text.includes(q);
+      card.style.display = show ? '' : 'none';
+      if (show) any = true;
+    });
+    ch.style.display = any ? '' : 'none';
+  });
+});
+
+// ── PROGRESS BAR ──────────────────────────────────
+const progressEl = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const scrollTop  = window.scrollY;
+  const docHeight  = document.documentElement.scrollHeight - window.innerHeight;
+  const pct        = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  progressEl.style.width = pct + '%';
+}, { passive: true });
+
+// ── ACTIVE SIDEBAR HIGHLIGHT ──────────────────────
+const chapters   = document.querySelectorAll('.chapter');
+const sbLinks    = sbEl.querySelectorAll('.sb-link');
+let chapterLinks = [];
+
+chapters.forEach((ch, i) => {
+  chapterLinks.push({ el: ch, link: sbLinks[i * (ch.querySelectorAll('.prop-card').length + 1)] });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      sbEl.querySelectorAll('.sb-link').forEach(l => l.classList.remove('active'));
+      sbEl.querySelectorAll('.sb-link').forEach(l => {
+        if (l.textContent.includes(entry.target.dataset.title)) {
+          l.classList.add('active');
+        }
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+chapters.forEach(ch => observer.observe(ch));
+</script>
+</body>
+</html>
